@@ -1,0 +1,204 @@
+.plan-card {
+  background: #fff;
+  border: 1px solid #d5d8de;
+  border-radius: 16px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  transition:
+    box-shadow 0.25s,
+    transform 0.25s;
+}
+
+.plan-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.09);
+}
+
+.plan-name-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.price-block {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  margin-bottom: 10px;
+}
+
+.price-sym {
+  font-size: 16px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.price-num {
+  font-size: 29px;
+  font-weight: 350;
+  color: #111827;
+}
+
+.price-period {
+  font-size: 11px;
+  color: #9ca3af;
+  margin-left: 4px;
+}
+
+.features-list {
+  padding-top: 10px;
+  border-top: 1px solid #d5d8de;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+}
+
+.feature-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 11.5px;
+  color: #6b7280;
+  line-height: 1.45;
+}
+
+.feature-row i {
+  color: #22c55e;
+  flex-shrink: 0;
+  font-size: 9px;
+  margin-top: 3px;
+}
+
+.feature-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  color: #7c3aed;
+  font-weight: 600;
+  cursor: default;
+  margin-top: 5px;
+  user-select: none;
+}
+
+/* Global floating tooltip */
+#globalTooltip {
+  position: fixed;
+  background: #1e1b4b;
+  border: 1px solid #4c1d95;
+  border-radius: 12px;
+  padding: 12px 14px;
+  min-width: 190px;
+  max-width: 240px;
+  z-index: 9990;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(6px) scale(0.97);
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease;
+}
+
+#globalTooltip.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+#globalTooltip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 18px;
+  border: 6px solid transparent;
+  border-top-color: #4c1d95;
+}
+
+.tooltip-feature-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12px;
+  color: #e9d5ff;
+  padding: 3px 0;
+  line-height: 1.4;
+}
+
+.tooltip-feature-row i {
+  color: #a78bfa;
+  font-size: 9px;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.plan-btns {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.btn-edit,
+.btn-delete {
+  flex: 1;
+  height: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.btn-edit {
+  border: 1.5px solid #6d28d9;
+  color: #6d28d9;
+  background: transparent;
+}
+
+.btn-edit:hover {
+  background: #6d28d9;
+  color: #fff;
+}
+
+.btn-delete {
+  border: 1.5px solid #fecaca;
+  background: #fff5f5;
+  color: #dc2626;
+}
+
+.btn-delete:hover {
+  background: #fef2f2;
+  border-color: #fca5a5;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c4b5fd;
+  border-radius: 4px;
+}

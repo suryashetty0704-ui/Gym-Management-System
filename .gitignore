@@ -1,0 +1,8 @@
+# PHP session files (contain live session data — never commit)
+gym-management/sessions/
+
+# User-uploaded content
+gym-management/assets/uploads/temp/
+
+# Editor
+.vscode/

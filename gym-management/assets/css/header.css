@@ -1,0 +1,102 @@
+/* Dropdown entrance animation */
+#globalSearchDropdown {
+  transform-origin: top center;
+  animation: gsSlideDown 0.18s ease forwards;
+}
+
+#globalSearchInput,
+#globalSearchInput:focus,
+#globalSearchInput:active,
+#globalSearchInput:focus-visible {
+  background-color: #ffffff !important;
+}
+
+#globalSearchInput:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px white inset !important;
+}
+
+#globalSearchDropdown.hidden {
+  display: none !important;
+  animation: none;
+}
+
+@keyframes gsSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scaleY(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+  }
+}
+
+/* Spinner */
+.gs-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #e5e7eb;
+  border-top-color: #7c3aed;
+  border-radius: 50%;
+  animation: gsSpin 0.6s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes gsSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Highlight marks injected by the backend */
+mark {
+  background: #f3e8ff;
+  color: #7c3aed;
+  border-radius: 2px;
+  padding: 0 1px;
+  font-weight: 600;
+}
+
+/* Smooth scroll inside dropdown */
+#globalSearchDropdown {
+  scroll-behavior: smooth;
+}
+
+/* Group divider */
+.gs-group + .gs-group {
+  border-top: 1px solid #f3f4f6;
+  padding-top: 2px;
+}
+
+input:focus,
+input:active {
+  background-color: #ffffff !important;
+}
+
+input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px white inset !important;
+  -webkit-text-fill-color: #000 !important;
+}
+
+/* ── JS Tooltip ─────────────────────────────────────── */
+#js-tooltip-global {
+  position: fixed;
+  z-index: 999999;
+  background: #111;
+  color: #fff;
+  font-size: 11px;
+  line-height: 1.4;
+  padding: 5px 10px;
+  border-radius: 6px;
+  pointer-events: none;
+  white-space: normal;
+  max-width: 280px;
+  word-break: break-word;
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
+  display: none;
+}

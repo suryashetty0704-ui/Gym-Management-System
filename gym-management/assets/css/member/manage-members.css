@@ -1,0 +1,236 @@
+/* ── Scrollable table wrapper ── */
+#tableWrapper {
+  overflow-y: auto;
+  overflow-x: auto;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  max-height: calc(100vh - 360px);
+  min-height: 200px;
+}
+
+#tableWrapper::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+#tableWrapper::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+#tableWrapper::-webkit-scrollbar-thumb {
+  background: #a78bfa;
+  border-radius: 4px;
+}
+
+/* ── Sticky thead ── */
+#memberTable thead th {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #7c3aed;
+  color: white;
+}
+
+/* ── Tooltip ── */
+[data-tip] {
+  position: relative;
+  cursor: default;
+}
+
+[data-tip]:hover::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1e293b;
+  color: #fff;
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+  z-index: 99;
+  pointer-events: none;
+}
+
+[data-tip]:hover::before {
+  content: "";
+  position: absolute;
+  bottom: calc(100% + 1px);
+  left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: #1e293b;
+  z-index: 99;
+}
+
+/* ── Pagination ── */
+.page-btn.active {
+  background: #7c3aed;
+  color: #fff;
+}
+
+.page-btn {
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+
+/* ── Fade-out deleted row ── */
+tr.row-deleting {
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease;
+  opacity: 0 !important;
+  transform: translateX(12px);
+  pointer-events: none;
+}
+
+/* ── Undo/Redo Toolbar ── */
+.toolbar-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  /* background: #f8f7ff; */
+  /* border: 1px solid #e5e7eb; */
+  border-radius: 8px;
+  padding: 3px 6px;
+}
+
+.toolbar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 5px;
+  border: none;
+  background: transparent;
+  color: #374151;
+  cursor: pointer;
+  font-size: 13px;
+  transition:
+    background 0.15s,
+    color 0.15s,
+    transform 0.1s;
+  position: relative;
+}
+
+.toolbar-btn:hover:not(:disabled) {
+  background: #ede9fe;
+  color: #7c3aed;
+  transform: scale(1.08);
+}
+
+.toolbar-btn:active:not(:disabled) {
+  transform: scale(0.95);
+  background: #ddd6fe;
+}
+
+.toolbar-btn:disabled {
+  color: #d1d5db;
+  cursor: not-allowed;
+}
+
+.toolbar-btn:disabled:hover {
+  background: transparent;
+  transform: none;
+}
+
+.toolbar-divider {
+  width: 1px;
+  height: 20px;
+  background: #e5e7eb;
+  margin: 0 3px;
+}
+
+/* Tooltip on toolbar buttons */
+.toolbar-btn::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 7px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1e293b;
+  color: #fff;
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+  z-index: 100;
+}
+
+.toolbar-btn::before {
+  content: "";
+  position: absolute;
+  bottom: calc(100% + 2px);
+  left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: #1e293b;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+  z-index: 100;
+}
+
+.toolbar-btn:hover:not(:disabled)::after,
+.toolbar-btn:hover:not(:disabled)::before {
+  opacity: 1;
+}
+
+/* History badge on toolbar */
+.history-badge {
+  font-size: 9px;
+  font-weight: 700;
+  background: #7c3aed;
+  color: white;
+  border-radius: 10px;
+  padding: 1px 5px;
+  min-width: 16px;
+  text-align: center;
+  line-height: 14px;
+}
+
+/* Row highlight after restore */
+@keyframes rowFlash {
+  0% {
+    background: #f0fdf4;
+  }
+
+  60% {
+    background: #dcfce7;
+  }
+
+  100% {
+    background: transparent;
+  }
+}
+
+tr.row-restored {
+  animation: rowFlash 1.2s ease forwards;
+}
+
+/* Row re-delete flash */
+@keyframes rowRedDelete {
+  0% {
+    background: transparent;
+  }
+
+  30% {
+    background: #fee2e2;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+}
+
+tr.row-redo-deleting {
+  animation: rowRedDelete 0.55s ease forwards;
+  pointer-events: none;
+}

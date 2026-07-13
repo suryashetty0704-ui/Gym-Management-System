@@ -1,0 +1,117 @@
+.kpi-card {
+  transition:
+    box-shadow 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.kpi-card.hidden-card {
+  display: none !important;
+}
+
+.trainer-card {
+  transition:
+    box-shadow 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.trainer-card:hover {
+  box-shadow: 0 2px 10px rgba(99, 102, 241, 0.1);
+  border-color: #c7d2fe;
+}
+
+.trainer-card.trainer-hidden {
+  display: none !important;
+}
+
+.section-card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+/* 
+.dash-table thead tr th {
+  font-size: 11px;
+  letter-spacing: 0.04em;
+} */
+
+/* .dash-table tbody tr td {
+  font-size: 12px;
+} */
+
+.vm-btn {
+  transition:
+    background 0.12s,
+    box-shadow 0.12s,
+    transform 0.12s;
+}
+
+.vm-btn:hover {
+  background: #f5f3ff;
+  transform: translateY(-1px);
+}
+
+.vm-btn:active {
+  transform: scale(0.97);
+}
+
+.filter-bar input[type="date"] {
+  font-size: 11px;
+  padding: 5px 8px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  outline: none;
+  color: #374151;
+  background: #fff;
+}
+
+.filter-bar input[type="date"]:focus {
+  border-color: #a5b4fc;
+  box-shadow: 0 0 0 2px rgba(165, 180, 252, 0.3);
+}
+
+.trainer-avatar-img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+/* ── Tooltip for truncated text ── */
+.truncate-tooltip {
+  position: relative;
+}
+
+.truncate-tooltip .tooltip-text {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  left: 0;
+  top: calc(100% + 4px);
+  background: #111827;
+  color: #fff;
+  font-size: 10px;
+  line-height: 1.4;
+  padding: 4px 8px;
+  border-radius: 5px;
+  white-space: nowrap;
+  max-width: 200px;
+  white-space: normal;
+  word-break: break-word;
+  z-index: 9999;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  transition: opacity 0.15s ease;
+}
+
+.truncate-tooltip:hover .tooltip-text {
+  visibility: visible;
+  opacity: 1;
+}
+
+.kpi-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+}

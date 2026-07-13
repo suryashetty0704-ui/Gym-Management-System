@@ -1,0 +1,76 @@
+#tableWrapper {
+  overflow-y: auto;
+  overflow-x: auto;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  max-height: calc(100vh - 320px);
+  min-height: 200px;
+}
+
+#tableWrapper::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+#tableWrapper::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+#tableWrapper::-webkit-scrollbar-thumb {
+  background: #a78bfa;
+  border-radius: 4px;
+}
+
+/* ── Sticky thead ── */
+#trainerTable thead th {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #7c3aed;
+  color: white;
+}
+
+/* ── Tooltip ── */
+[data-tip] {
+  position: relative;
+  cursor: default;
+}
+
+[data-tip]:hover::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1e293b;
+  color: #fff;
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+  z-index: 99;
+  pointer-events: none;
+}
+
+[data-tip]:hover::before {
+  content: "";
+  position: absolute;
+  bottom: calc(100% + 1px);
+  left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: #1e293b;
+  z-index: 99;
+}
+
+/* ── Pagination ── */
+.page-btn.active {
+  background: #7c3aed;
+  color: #fff;
+}
+
+.page-btn {
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
